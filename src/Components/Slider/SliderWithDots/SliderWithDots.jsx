@@ -68,7 +68,15 @@ const SliderWithDots = () => {
 
         {slides.map((src, idx) => (
           <div className="keen-slider__slide" key={idx}>
-            <img src={src} alt={`Slide ${idx + 1}`} className={styles.image} />
+            <img
+              src={src}
+              alt={`Slide ${idx + 1}`}
+              className={styles.image}
+              width="1200"
+              height="800"
+              fetchpriority={idx === 0 ? "high" : "low"}
+              loading={idx === 0 ? "eager" : "lazy"}
+            />
           </div>
         ))}
 
