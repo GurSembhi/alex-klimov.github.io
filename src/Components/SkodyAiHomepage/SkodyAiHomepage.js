@@ -13,16 +13,22 @@ import TestimonialsSection from "../TestimonialsSection/TestimonialsSection";
 import FAQ from "../FAQ/FAQ";
 import { useEffect, useState } from "react";
 import PriceSectionMobile from "../PriceSectionMobile/PriceSectionMobile";
+import debounce from "../../utils/debounce";
 
 const SkodyAiHomepage = () => {
   const { productRef, dashboard, priceRef, faqRef } = useScroll();
  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    // ⚡ Bolt: Set initial mobile view synchronously to prevent layout flash.
     const checkMobileView = () => setIsMobile(window.innerWidth <= 640);
     checkMobileView();
-    window.addEventListener("resize", checkMobileView);
-    return () => window.removeEventListener("resize", checkMobileView);
+
+    // ⚡ Bolt: Debounce resize event to prevent excessive re-renders.
+    const debouncedCheckMobileView = debounce(checkMobileView, 250);
+
+    window.addEventListener("resize", debouncedCheckMobileView);
+    return () => window.removeEventListener("resize", debouncedCheckMobileView);
   }, []);
   
   return (
