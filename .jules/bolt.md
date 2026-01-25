@@ -1,0 +1,5 @@
+## 2024-07-16 - Granular Suspense Boundaries are Critical for UX
+
+**Learning:** When implementing code-splitting with `React.lazy`, wrapping multiple components in a single, large `<Suspense>` boundary can lead to a poor user experience. The entire area controlled by the boundary is replaced by the fallback, causing a significant layout shift (CLS) and a jarring visual effect where the whole page appears to "disappear" and "reappear."
+
+**Action:** For a smoother user experience, I must use granular `<Suspense>` boundaries. Each lazy-loaded component should be wrapped in its own `<Suspense>` tag. Using `fallback={null}` is an effective strategy for components that are below the fold, as it prevents a flash of loading indicators while still deferring the JavaScript loading. This approach avoids CLS and makes the loading process seamless to the user.
