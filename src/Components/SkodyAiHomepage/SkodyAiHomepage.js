@@ -1,18 +1,22 @@
+import React, { useEffect, useState, lazy, Suspense } from "react";
 import SkodyHomepageFirstSection from "../SkodyHomepageFirstSection/SkodyHomepageFirstSection";
 import { useScroll } from "../ScrollContext/ScrollContext";
 import styles from "./SkodyAiHomepage.module.css";
-import GetInTouch from "../GetInTouch/GetInTouch";
-import KpiSection from "../KPIGap/KPIGap";
-import DashboardSection from "../DashboardSection/DashboardSection";
-import SchedulerSection from "../Scheduler/SchedulerSection";
-import PricingSection from "../PriceSection/PriceSection";
-import ContineslySlider from "../Slider/ContinueslyMoving/ContineslySlider";
-import Difference from "../Difference/Difference";
-import WhySkody from "./WhySkody/WhySkody";
-import TestimonialsSection from "../TestimonialsSection/TestimonialsSection";
-import FAQ from "../FAQ/FAQ";
-import { useEffect, useState } from "react";
-import PriceSectionMobile from "../PriceSectionMobile/PriceSectionMobile";
+import ErrorBoundary from "../ErrorBoundary/ErrorBoundary";
+import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
+
+// Lazy load components that are below the fold
+const GetInTouch = lazy(() => import("../GetInTouch/GetInTouch"));
+const KpiSection = lazy(() => import("../KPIGap/KPIGap"));
+const DashboardSection = lazy(() => import("../DashboardSection/DashboardSection"));
+const SchedulerSection = lazy(() => import("../Scheduler/SchedulerSection"));
+const PricingSection = lazy(() => import("../PriceSection/PriceSection"));
+const ContineslySlider = lazy(() => import("../Slider/ContinueslyMoving/ContineslySlider"));
+const Difference = lazy(() => import("../Difference/Difference"));
+const WhySkody = lazy(() => import("./WhySkody/WhySkody"));
+const TestimonialsSection = lazy(() => import("../TestimonialsSection/TestimonialsSection"));
+const FAQ = lazy(() => import("../FAQ/FAQ"));
+const PriceSectionMobile = lazy(() => import("../PriceSectionMobile/PriceSectionMobile"));
 
 const SkodyAiHomepage = () => {
   const { productRef, dashboard, priceRef, faqRef } = useScroll();
@@ -28,36 +32,72 @@ const SkodyAiHomepage = () => {
   return (
     <div>
       <div>
+        {/* Above the fold content remains static for better UX */}
         <SkodyHomepageFirstSection />
       </div>
       <div ref={productRef} className={`margin ${styles.schedulerSection}`}>
-        <SchedulerSection />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="600px" />}>
+            <SchedulerSection />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div className={styles.marginDifference}>
-        <Difference />
-        <WhySkody />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="800px" />}>
+            <Difference />
+            <WhySkody />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div ref={dashboard} className={` ${styles.dashBoardSection}`}>
-        <DashboardSection />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="700px" />}>
+            <DashboardSection />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div>
-        <ContineslySlider />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="150px" />}>
+            <ContineslySlider />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div ref={priceRef} >
-        {isMobile? <PriceSectionMobile /> :
-        <PricingSection/>}        
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="800px" />}>
+            {isMobile? <PriceSectionMobile /> : <PricingSection/>}
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div>
-        <TestimonialsSection />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="400px" />}>
+            <TestimonialsSection />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div ref={faqRef} className="margin">
-        <FAQ />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="500px" />}>
+            <FAQ />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div className="margin homePageContainer ">
-        <KpiSection />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="400px" />}>
+            <KpiSection />
+          </Suspense>
+        </ErrorBoundary>
       </div>
       <div className={`margin ${styles.getInTouch}`}>
-        <GetInTouch />
+        <ErrorBoundary fallback={<div className={styles.errorFallback}>Failed to load section.</div>}>
+          <Suspense fallback={<SkeletonLoader height="500px" />}>
+            <GetInTouch />
+          </Suspense>
+        </ErrorBoundary>
       </div>
     </div>
   );
