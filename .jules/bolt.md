@@ -1,0 +1,3 @@
+## 2025-05-15 - Granular Code Splitting and CLS Prevention
+**Learning:** Using `React.lazy` with a single large `<Suspense>` boundary can still lead to a "popping" effect where the whole page shifts once the chunk loads. Granular `<Suspense>` boundaries for each below-the-fold component, paired with a `SkeletonLoader` that has a fixed `minHeight` or `height` matching the expected component height, significantly reduces Cumulative Layout Shift (CLS) and improves perceived performance.
+**Action:** Always wrap lazy-loaded components in individual `<Suspense>` boundaries and use a themed `SkeletonLoader` with reserved dimensions.
