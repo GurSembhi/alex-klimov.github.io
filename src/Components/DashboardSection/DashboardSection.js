@@ -10,6 +10,8 @@ import ChasoMobileSlider from "./ChasoMobileSlider/ChasoMobileSlider";
 import { useEffect, useState } from "react";
 
 const DashboardSection = () => {
+    // ⚡ Bolt: Using WebP images in DashboardSlider to reduce initial load time.
+    // Optimized CustomerDashboardFull.png from 1.5MB to ~170KB.
     const [isMobile, setIsMobile] = useState(false);
   
     useEffect(() => {

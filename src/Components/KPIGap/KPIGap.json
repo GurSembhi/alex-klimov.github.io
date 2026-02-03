@@ -5,7 +5,7 @@
   "title": "FREE Shop KPI Gap Analysis",
   "subtitle": "We just built the **Skody KPI Intake Form** — an AI-powered tool that compares your current metrics to top-performing CNC shops.",
   "image": {
-    "src": "/assets/newDesign/KPISection/factoryImage.png",
+    "src": "/assets/newDesign/KPISection/factoryImage.webp",
     "alt": "Factory with KPI charts"
   },
   "infoTitle": "In under 10 minutes, you'll get:",
@@ -28,7 +28,7 @@
   "title": "FREE KPI Gap Analysis",
   "subtitle": "Personalized insights that compare your shop to top performers — in under 10 minutes.",
   "image": {
-    "src": "/assets/newDesign/KPISection/factoryImageMobile.png",
+    "src": "/assets/newDesign/KPISection/factoryImageMobile.webp",
     "alt": "Factory with KPI charts"
   },
   "features": [
