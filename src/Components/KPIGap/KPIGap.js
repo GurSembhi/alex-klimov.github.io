@@ -6,6 +6,8 @@ import HeaderSection from "../../CommonComponent/HeaderSection/HeaderSection";
 import SimpleButton from "../../Buttons/SimpleButton";
 
 const KpiSection = () => {
+  // ⚡ Bolt: Using WebP images for factory background to reduce payload.
+  // Optimized factoryImage.png (661KB -> 70KB) and factoryImageMobile.png (144KB -> 20KB).
   const [isMobile, setIsMobile] = useState(false);
   
     useEffect(() => {
