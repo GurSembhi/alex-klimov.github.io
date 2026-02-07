@@ -46,6 +46,9 @@ const DashboardSlider = ({ imageData }) => {
                   className={`slideNew ${styles.slideImage}`}
                   onClick={() => setIsOpen(true)}
                   style={{ cursor: "zoom-in" }}
+                  loading="lazy"
+                  width="1200"
+                  height="800"
                 />
               </div>
             ))}
@@ -93,6 +96,9 @@ const DashboardSlider = ({ imageData }) => {
                   src={`/assets/newDesign/CustomDashboard/${slide.image}`}
                   alt={slide.alt}
                   className={`slideNew ${styles.slideImage}`}
+                  loading="lazy"
+                  width="1200"
+                  height="800"
                 />
               </div>
             ))}
